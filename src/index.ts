@@ -1,9 +1,9 @@
 /**
  * @85mm/firestore-studio
  *
- * Enterprise Cloud Functions v2 + Cloud Firestore trigger kit for 85mm.ai.
- * Requires an Enterprise (`$1,499+/mo`) Company Partner API key (`85mm_...`,
- * min length 20) with `images:generate` and `images:list` scopes.
+ * Cloud Functions v2 + Cloud Firestore trigger kit for 85mm.ai Photo Studio.
+ * Included with every paid 85mm.ai plan (starting at $35/mo). Requires an
+ * 85mm.ai API key (`85mm_...`, min length 20) with `images:generate` and `images:list` scopes.
  *
  * Hardening guarantees verified against 85mm production contracts:
  * - RFC 4122 UUID v5 deterministic `Idempotency-Key` hashed over full `docRef.path`
@@ -44,7 +44,7 @@ export interface FirestoreProductPhotoDoc {
   /** HTTPS URL on an allowlisted origin (`allowedSourceHosts`). */
   sourceImageUrl?: string;
   sourceImageMimeType?: string;
-  /** Optional Enterprise Saved Product Capsule ID (`brandId`). */
+  /** Optional Saved Product Capsule ID (`brandId`). */
   brandId?: string;
   /** Scene prompt (10..2000 characters). */
   prompt?: string;
@@ -71,7 +71,7 @@ export interface FirestoreDocRefLike {
 export type DnsLookupFn = (hostname: string) => Promise<Array<{ address: string; family: number }>>;
 
 export interface FirestoreStudioTriggerConfig {
-  /** Enterprise Company Partner API key (`85mm_...`, >= 20 chars) from Firebase Secret Manager. */
+  /** 85mm.ai API key (`85mm_...`, >= 20 chars) from Firebase Secret Manager. */
   apiKey: string;
   /** Must use HTTPS. Defaults to `https://85mm.ai`. */
   apiBaseUrl?: string;
@@ -81,7 +81,7 @@ export interface FirestoreStudioTriggerConfig {
   defaultAspectRatio?: string;
   /** Defaults to `print` (300 DPI). */
   defaultQuality?: 'web' | 'social' | 'print';
-  /** Recommended: server-pinned Enterprise workspaceId & projectId. */
+  /** Recommended: server-pinned workspaceId & projectId. */
   workspaceId?: string;
   projectId?: string;
   /** Security guardrail: false by default so untrusted doc writes cannot route into another workspace. */
@@ -145,7 +145,7 @@ export function validateEnterpriseApiKey(rawKey: string | undefined | null): str
   const key = (rawKey ?? '').trim();
   if (!ENTERPRISE_API_KEY_RE.test(key)) {
     throw new Error(
-      'Invalid 85mm Enterprise Partner API key (must match /^85mm_[A-Za-z0-9_-]{15,200}$/, min length 20).',
+      'Invalid 85mm.ai API key (must match /^85mm_[A-Za-z0-9_-]{15,200}$/, min length 20).',
     );
   }
   return key;

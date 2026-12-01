@@ -154,7 +154,7 @@ describe('@85mm/firestore-studio Enterprise trigger kit (hardened)', () => {
           data: { photoStatus: 'queued', sourceImageBase64: TINY_JPEG_B64 },
           config: { apiKey: '85mm_too_short' },
         }),
-      /Invalid 85mm Enterprise Partner API key/,
+      /Invalid 85mm\.ai API key/,
     );
 
     const updates: Array<Record<string, unknown>> = [];

@@ -1,6 +1,6 @@
 {
   "name": "@85mm/firestore-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Cloud Functions v2 + Cloud Firestore trigger kit that shoots print-ready 300 DPI studio product photography via the 85mm.ai Partner API.",
   "type": "module",
   "main": "./dist/index.js",
@@ -36,5 +36,10 @@
     "product-photography",
     "300-dpi"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://85mm.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/winemixedia/85mm-firestore-studio.git"
+  }
 }

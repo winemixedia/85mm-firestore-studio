@@ -1,9 +1,9 @@
 /**
  * @85mm/firestore-studio
  *
- * Enterprise Cloud Functions v2 + Cloud Firestore trigger kit for 85mm.ai.
- * Requires an Enterprise (`$1,499+/mo`) Company Partner API key (`85mm_...`,
- * min length 20) with `images:generate` and `images:list` scopes.
+ * Cloud Functions v2 + Cloud Firestore trigger kit for 85mm.ai Photo Studio.
+ * Included with every paid 85mm.ai plan (starting at $35/mo). Requires an
+ * 85mm.ai API key (`85mm_...`, min length 20) with `images:generate` and `images:list` scopes.
  *
  * Hardening guarantees verified against 85mm production contracts:
  * - RFC 4122 UUID v5 deterministic `Idempotency-Key` hashed over full `docRef.path`
@@ -42,7 +42,7 @@ const DEFAULT_STUDIO_PROMPT = 'Editorial luxury commercial studio photograph on 
 export function validateEnterpriseApiKey(rawKey) {
     const key = (rawKey ?? '').trim();
     if (!ENTERPRISE_API_KEY_RE.test(key)) {
-        throw new Error('Invalid 85mm Enterprise Partner API key (must match /^85mm_[A-Za-z0-9_-]{15,200}$/, min length 20).');
+        throw new Error('Invalid 85mm.ai API key (must match /^85mm_[A-Za-z0-9_-]{15,200}$/, min length 20).');
     }
     return key;
 }
